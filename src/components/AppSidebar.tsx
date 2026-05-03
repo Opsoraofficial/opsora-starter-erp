@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { LayoutDashboard, Package, Boxes, Users, FileText, Settings, LogOut } from "lucide-react";
+import { LayoutDashboard, Package, Boxes, Users, FileText, Settings, LogOut, Wallet } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter, useSidebar,
@@ -13,6 +13,7 @@ const items = [
   { title: "Stock", url: "/stock", icon: Boxes },
   { title: "Customers", url: "/customers", icon: Users },
   { title: "Invoices", url: "/invoices", icon: FileText },
+  { title: "Payments", url: "/payments", icon: Wallet },
   { title: "Settings", url: "/settings", icon: Settings },
 ];
 
@@ -26,7 +27,7 @@ export function AppSidebar() {
     <Sidebar collapsible="icon" className="border-r border-sidebar-border">
       <SidebarHeader className="border-b border-sidebar-border">
         <div className="flex items-center gap-2 px-2 py-3">
-          <img src={logo} alt="Opsora logo" className="h-9 w-9 rounded-xl object-contain" />
+          <img src={logo} alt="Opsora" className="h-9 w-9 rounded-lg object-contain" />
           {!collapsed && (
             <div className="flex flex-col leading-tight">
               <span className="font-bold text-sidebar-foreground">Opsora</span>

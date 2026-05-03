@@ -10,6 +10,9 @@ import Products from "./pages/Products";
 import Stock from "./pages/Stock";
 import Customers from "./pages/Customers";
 import Invoices from "./pages/Invoices";
+import InvoiceForm from "./pages/InvoiceForm";
+import InvoiceView from "./pages/InvoiceView";
+import Payments from "./pages/Payments";
 import SettingsPage from "./pages/Settings";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound.tsx";
@@ -31,6 +34,10 @@ const App = () => (
               <Route path="/stock" element={<Stock />} />
               <Route path="/customers" element={<Customers />} />
               <Route path="/invoices" element={<Invoices />} />
+              <Route path="/invoices/new" element={<InvoiceForm />} />
+              <Route path="/invoices/:id" element={<InvoiceView />} />
+              <Route path="/invoices/:id/edit" element={<InvoiceForm />} />
+              <Route path="/payments" element={<Payments />} />
               <Route path="/settings" element={<SettingsPage />} />
             </Route>
             <Route path="*" element={<NotFound />} />
