@@ -12,7 +12,6 @@ import logo from "@/assets/logo.png";
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [loading, setLoading] = useState(false);
   const nav = useNavigate();
   const { user } = useAuth();
@@ -23,20 +22,11 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     try {
-      if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        toast.success("Welcome back");
-      } else {
-        const { error } = await supabase.auth.signUp({
-          email, password,
-          options: { emailRedirectTo: window.location.origin }
-        });
-        if (error) throw error;
-        toast.success("Account created");
-      }
-    } catch (err: any) {
-      toast.error(friendlyError(err));
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      toast.success("Welcome back");
+    } catch (err) {
+      toast.error(friendlyError(err, "Invalid email or password."));
     } finally { setLoading(false); }
   };
 
@@ -60,14 +50,11 @@ export default function Login() {
             <Input id="password" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           <Button type="submit" disabled={loading} className="w-full">
-            {loading ? "Please wait..." : mode === "signin" ? "Sign in" : "Create account"}
+            {loading ? "Please wait..." : "Sign in"}
           </Button>
         </form>
         <p className="text-center text-xs text-muted-foreground">
-          {mode === "signin" ? "First time? " : "Already have an account? "}
-          <button onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="text-primary hover:underline">
-            {mode === "signin" ? "Create admin account" : "Sign in"}
-          </button>
+          Access is invite-only. Contact your administrator if you need an account.
         </p>
       </div>
     </div>
