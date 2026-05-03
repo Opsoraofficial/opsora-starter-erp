@@ -43,7 +43,7 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center p-4">
       <div className="card-premium w-full max-w-md p-8 space-y-6">
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="h-14 w-14 rounded-2xl gradient-bg flex items-center justify-center text-2xl font-bold text-primary-foreground shadow-[var(--shadow-elegant)]">O</div>
+          <img src={logo} alt="Opsora" className="h-14 w-14 rounded-2xl shadow-[var(--shadow-elegant)]" />
           <div>
             <h1 className="text-2xl font-bold gradient-text">Opsora Starter ERP</h1>
             <p className="text-sm text-muted-foreground">Sign in to your workspace</p>
@@ -58,7 +58,7 @@ export default function Login() {
             <Label htmlFor="password">Password</Label>
             <Input id="password" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
-          <Button type="submit" disabled={loading} className="w-full gradient-bg border-0 hover:opacity-90">
+          <Button type="submit" disabled={loading} className="w-full">
             {loading ? "Please wait..." : mode === "signin" ? "Sign in" : "Create account"}
           </Button>
         </form>

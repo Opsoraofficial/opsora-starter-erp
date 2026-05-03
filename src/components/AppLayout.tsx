@@ -13,7 +13,7 @@ export default function AppLayout() {
       <div className="min-h-screen flex w-full">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-14 flex items-center gap-3 border-b border-border bg-card/40 backdrop-blur px-4 sticky top-0 z-10">
+          <header className="h-14 flex items-center gap-3 border-b border-border bg-card px-4 sticky top-0 z-10">
             <SidebarTrigger />
             <h1 className="font-semibold text-sm tracking-wide">Opsora <span className="text-muted-foreground font-normal">/ Starter ERP</span></h1>
           </header>
