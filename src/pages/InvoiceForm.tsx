@@ -1,3 +1,4 @@
+import { friendlyError } from "@/lib/errors";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -116,7 +117,7 @@ export default function InvoiceForm() {
 
     if (editing) {
       const { error } = await supabase.from("invoices").update(payload).eq("id", id);
-      if (error) return toast.error(error.message);
+      if (error) return toast.error(friendlyError(error));
       // restore old stock
       for (const o of originalItems) {
         if (!o.product_id) continue;
@@ -126,7 +127,7 @@ export default function InvoiceForm() {
       await supabase.from("invoice_items").delete().eq("invoice_id", id);
     } else {
       const { data, error } = await supabase.from("invoices").insert(payload).select().single();
-      if (error) return toast.error(error.message);
+      if (error) return toast.error(friendlyError(error));
       invoiceId = data.id; invoiceNumber = data.invoice_number;
     }
 
@@ -136,7 +137,7 @@ export default function InvoiceForm() {
       discount: l.discount, line_total: lineTotal(l), subtotal: lineTotal(l),
     }));
     const { error: e2 } = await supabase.from("invoice_items").insert(items);
-    if (e2) return toast.error(e2.message);
+    if (e2) return toast.error(friendlyError(e2));
 
     // deduct fresh stock
     for (const l of lines) {
