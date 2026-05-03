@@ -26,7 +26,7 @@ export function AppSidebar() {
     <Sidebar collapsible="icon" className="border-r border-sidebar-border">
       <SidebarHeader className="border-b border-sidebar-border">
         <div className="flex items-center gap-2 px-2 py-3">
-          <div className="h-9 w-9 rounded-xl gradient-bg flex items-center justify-center font-bold text-primary-foreground shadow-[var(--shadow-elegant)]">O</div>
+          <img src={logo} alt="Opsora logo" className="h-9 w-9 rounded-xl object-contain" />
           {!collapsed && (
             <div className="flex flex-col leading-tight">
               <span className="font-bold text-sidebar-foreground">Opsora</span>
