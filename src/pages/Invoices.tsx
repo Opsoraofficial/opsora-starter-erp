@@ -88,8 +88,7 @@ export default function Invoices() {
     const { data: items } = await supabase.from("invoice_items").select("product_id,quantity").eq("invoice_id", delTarget.id);
     for (const it of items ?? []) {
       if (!it.product_id) continue;
-      const { data: p } = await supabase.from("products").select("stock_quantity").eq("id", it.product_id).maybeSingle();
-      if (p) await supabase.from("products").update({ stock_quantity: p.stock_quantity + it.quantity }).eq("id", it.product_id);
+      await supabase.rpc("increment_stock", { p_product_id: it.product_id, p_qty: it.quantity });
     }
     await supabase.from("invoices").delete().eq("id", delTarget.id);
     if (user) await logActivity({ user_id: user.id, action_type: "delete", module_name: "invoice", reference_id: delTarget.id, reference_number: delTarget.invoice_number, changed_by: user.email, details: "Invoice deleted, stock restored" });

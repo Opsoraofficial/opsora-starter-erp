@@ -1,3 +1,4 @@
+import { friendlyError } from "@/lib/errors";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,7 @@ export default function Products() {
 
   const load = async () => {
     const { data, error } = await supabase.from("products").select("*").order("created_at", { ascending: false });
-    if (error) toast.error(error.message); else setItems(data as Product[]);
+    if (error) toast.error(friendlyError(error)); else setItems(data as Product[]);
   };
   useEffect(() => { load(); }, []);
 
@@ -43,7 +44,7 @@ export default function Products() {
     const { error } = editing
       ? await supabase.from("products").update(payload).eq("id", editing.id)
       : await supabase.from("products").insert(payload);
-    if (error) return toast.error(error.message);
+    if (error) return toast.error(friendlyError(error));
     toast.success(editing ? "Updated" : "Added");
     setOpen(false); load();
   };
@@ -51,7 +52,7 @@ export default function Products() {
   const del = async (id: string) => {
     if (!confirm("Delete this product?")) return;
     const { error } = await supabase.from("products").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) return toast.error(friendlyError(error));
     load();
   };
 
