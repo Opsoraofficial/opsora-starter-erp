@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      activity_logs: {
+        Row: {
+          action_type: string
+          changed_by: string | null
+          created_at: string
+          details: string | null
+          id: string
+          module_name: string
+          reference_id: string | null
+          reference_number: string | null
+          user_id: string
+        }
+        Insert: {
+          action_type: string
+          changed_by?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          module_name: string
+          reference_id?: string | null
+          reference_number?: string | null
+          user_id: string
+        }
+        Update: {
+          action_type?: string
+          changed_by?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          module_name?: string
+          reference_id?: string | null
+          reference_number?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       business_settings: {
         Row: {
           business_name: string
@@ -74,35 +110,47 @@ export type Database = {
       invoice_items: {
         Row: {
           created_at: string
+          discount: number
           id: string
           invoice_id: string
+          line_total: number
+          part_number: string | null
           price: number
           product_id: string | null
           product_name: string
           quantity: number
           subtotal: number
+          unit_price: number
           user_id: string
         }
         Insert: {
           created_at?: string
+          discount?: number
           id?: string
           invoice_id: string
+          line_total?: number
+          part_number?: string | null
           price?: number
           product_id?: string | null
           product_name: string
           quantity?: number
           subtotal?: number
+          unit_price?: number
           user_id: string
         }
         Update: {
           created_at?: string
+          discount?: number
           id?: string
           invoice_id?: string
+          line_total?: number
+          part_number?: string | null
           price?: number
           product_id?: string | null
           product_name?: string
           quantity?: number
           subtotal?: number
+          unit_price?: number
           user_id?: string
         }
         Relationships: [
@@ -124,33 +172,69 @@ export type Database = {
       }
       invoices: {
         Row: {
+          authorized_by: string | null
           created_at: string
           customer_id: string | null
           customer_name: string | null
           date: string
+          discount_type: string
+          discount_value: number
+          due_amount: number
+          grand_total: number
           id: string
+          invoice_date: string
           invoice_number: string
+          notes: string | null
+          paid_amount: number
+          payment_method: string
+          payment_status: string
+          subtotal: number
           total: number
+          updated_at: string
           user_id: string
         }
         Insert: {
+          authorized_by?: string | null
           created_at?: string
           customer_id?: string | null
           customer_name?: string | null
           date?: string
+          discount_type?: string
+          discount_value?: number
+          due_amount?: number
+          grand_total?: number
           id?: string
+          invoice_date?: string
           invoice_number?: string
+          notes?: string | null
+          paid_amount?: number
+          payment_method?: string
+          payment_status?: string
+          subtotal?: number
           total?: number
+          updated_at?: string
           user_id: string
         }
         Update: {
+          authorized_by?: string | null
           created_at?: string
           customer_id?: string | null
           customer_name?: string | null
           date?: string
+          discount_type?: string
+          discount_value?: number
+          due_amount?: number
+          grand_total?: number
           id?: string
+          invoice_date?: string
           invoice_number?: string
+          notes?: string | null
+          paid_amount?: number
+          payment_method?: string
+          payment_status?: string
+          subtotal?: number
           total?: number
+          updated_at?: string
           user_id?: string
         }
         Relationships: [
@@ -159,6 +243,63 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          created_at: string
+          customer_id: string | null
+          due_amount: number
+          id: string
+          invoice_id: string | null
+          notes: string | null
+          paid_amount: number
+          payment_date: string
+          payment_method: string
+          payment_status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          customer_id?: string | null
+          due_amount?: number
+          id?: string
+          invoice_id?: string | null
+          notes?: string | null
+          paid_amount?: number
+          payment_date?: string
+          payment_method?: string
+          payment_status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          customer_id?: string | null
+          due_amount?: number
+          id?: string
+          invoice_id?: string | null
+          notes?: string | null
+          paid_amount?: number
+          payment_date?: string
+          payment_method?: string
+          payment_status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
             referencedColumns: ["id"]
           },
         ]
