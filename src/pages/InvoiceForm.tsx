@@ -118,11 +118,10 @@ export default function InvoiceForm() {
     if (editing) {
       const { error } = await supabase.from("invoices").update(payload).eq("id", id);
       if (error) return toast.error(friendlyError(error));
-      // restore old stock
+      // restore old stock atomically
       for (const o of originalItems) {
         if (!o.product_id) continue;
-        const { data: p } = await supabase.from("products").select("stock_quantity").eq("id", o.product_id).maybeSingle();
-        if (p) await supabase.from("products").update({ stock_quantity: p.stock_quantity + o.quantity }).eq("id", o.product_id);
+        await supabase.rpc("increment_stock", { p_product_id: o.product_id, p_qty: o.quantity });
       }
       await supabase.from("invoice_items").delete().eq("invoice_id", id);
     } else {
@@ -139,10 +138,11 @@ export default function InvoiceForm() {
     const { error: e2 } = await supabase.from("invoice_items").insert(items);
     if (e2) return toast.error(friendlyError(e2));
 
-    // deduct fresh stock
+    // deduct stock atomically (prevents overselling)
     for (const l of lines) {
-      const { data: p } = await supabase.from("products").select("stock_quantity").eq("id", l.product_id).maybeSingle();
-      if (p) await supabase.from("products").update({ stock_quantity: Math.max(0, p.stock_quantity - l.quantity) }).eq("id", l.product_id);
+      if (!l.product_id) continue;
+      const { error: stockErr } = await supabase.rpc("decrement_stock", { p_product_id: l.product_id, p_qty: l.quantity });
+      if (stockErr) toast.error(friendlyError(stockErr, "Insufficient stock for one or more products."));
     }
 
     // payment record
