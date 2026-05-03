@@ -1,13 +1,15 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { LayoutDashboard, Package, Boxes, Users, FileText, Settings, LogOut } from "lucide-react";
-import {
-  Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
-  SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter, useSidebar,
-} from "@/components/ui/sidebar";
-import logo from "@/assets/logo.png";
-import { supabase } from "@/integrations/supabase/client";
+import { LayoutDashboard, Package, Boxes, Users, FileText, Settings, LogOut, Wallet } from "lucide-react";
 
 const items = [
+  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Products", url: "/products", icon: Package },
+  { title: "Stock", url: "/stock", icon: Boxes },
+  { title: "Customers", url: "/customers", icon: Users },
+  { title: "Invoices", url: "/invoices", icon: FileText },
+  { title: "Payments", url: "/payments", icon: Wallet },
+  { title: "Settings", url: "/settings", icon: Settings },
+];
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
   { title: "Products", url: "/products", icon: Package },
   { title: "Stock", url: "/stock", icon: Boxes },
